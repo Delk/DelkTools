@@ -1,0 +1,117 @@
+<UserControl x:Class="DelkTools.Modules.Network.NetworkPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:net="clr-namespace:DelkTools.Modules.Network">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="40*" MinHeight="195"/><RowDefinition Height="8"/><RowDefinition Height="60*"/></Grid.RowDefinitions>
+    <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="28*" MinWidth="260"/><ColumnDefinition Width="8"/><ColumnDefinition Width="72*"/></Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Panel}" Padding="12,9">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="25"/><RowDefinition Height="32"/><RowDefinition Height="24"/><RowDefinition Height="1"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <DockPanel>
+            <TextBlock Text="网络适配器" Style="{StaticResource SectionTitle}"/>
+            <TextBlock x:Name="AdapterState" Text="等待采样" Foreground="{StaticResource GreenBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11"/>
+          </DockPanel>
+          <ComboBox x:Name="AdapterSelect" Grid.Row="1" DisplayMemberPath="Label" SelectionChanged="AdapterChanged" VerticalAlignment="Center"/>
+          <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="AdapterInfo" Text="正在检测网卡" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+            <ComboBox Grid.Column="1" x:Name="UnitSelect" Width="72" MinHeight="23" FontSize="11" SelectionChanged="DisplayChanged"
+                      ToolTip="切换网卡图表单位" AutomationProperties.Name="流量单位">
+              <ComboBoxItem Content="字节" Tag="B" IsSelected="True"/>
+              <ComboBoxItem Content="位" Tag="bit"/>
+              <ComboBoxItem Content="数据包" Tag="包"/>
+            </ComboBox>
+          </Grid>
+          <Border Grid.Row="3" Background="{StaticResource BorderBrush}"/>
+          <Grid Grid.Row="4" Margin="0,7,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="38*"/><ColumnDefinition Width="62*"/></Grid.ColumnDefinitions>
+            <net:TrafficRing x:Name="Ring" Margin="2,0,7,0" MaxHeight="148" MaxWidth="148"/>
+            <Grid Grid.Column="1" VerticalAlignment="Center" Margin="5,0,0,0">
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Grid.ColumnSpan="2" Text="本次网卡统计" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,8"/>
+              <TextBlock Grid.Row="1" Text="接收" Foreground="{StaticResource AccentTextBrush}" Margin="0,0,9,4"/>
+              <TextBlock Grid.Row="2" Text="发送" Foreground="{StaticResource CyanBrush}" Margin="0,0,9,0"/>
+              <TextBlock x:Name="InTotals" Grid.Row="1" Grid.Column="1" FontFamily="{StaticResource MonoFont}" TextTrimming="CharacterEllipsis"/>
+              <TextBlock x:Name="OutTotals" Grid.Row="2" Grid.Column="1" FontFamily="{StaticResource MonoFont}" TextTrimming="CharacterEllipsis"/>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="8,7,8,5">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="33"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Grid Margin="4,0,4,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <Border Background="{StaticResource AccentBrush}" Height="6" Width="13" CornerRadius="2"/>
+              <TextBlock x:Name="InRate" Margin="5,0,12,0" FontFamily="{StaticResource MonoFont}"/>
+              <Border Background="{StaticResource CyanBrush}" Height="6" Width="13" CornerRadius="2"/>
+              <TextBlock x:Name="OutRate" Margin="5,0,0,0" FontFamily="{StaticResource MonoFont}"/>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="实时流量" Style="{StaticResource SectionTitle}" HorizontalAlignment="Center"/>
+            <ComboBox x:Name="RangeSelect" Grid.Column="2" Width="88" HorizontalAlignment="Right" VerticalAlignment="Center"
+                      SelectionChanged="DisplayChanged" AutomationProperties.Name="流量时间范围">
+              <ComboBoxItem Content="30 秒" Tag="30" IsSelected="True"/>
+              <ComboBoxItem Content="1 分钟" Tag="60"/>
+              <ComboBoxItem Content="5 分钟" Tag="300"/>
+              <ComboBoxItem Content="15 分钟" Tag="900"/>
+            </ComboBox>
+          </Grid>
+          <net:TrafficChart x:Name="Chart" Grid.Row="1" ToolTipService.InitialShowDelay="100"
+                            AutomationProperties.Name="网卡实时流量曲线，接收在零轴上方，发送在零轴下方"/>
+        </Grid>
+      </Border>
+    </Grid>
+    <Grid Grid.Row="2">
+      <Grid.RowDefinitions><RowDefinition Height="35"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Grid Margin="0,0,0,5">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <DockPanel Margin="0,0,8,0" LastChildFill="True">
+          <TextBlock Text="筛选" VerticalAlignment="Center" Margin="6,0,8,0" Foreground="{StaticResource MutedBrush}"/>
+          <ComboBox x:Name="ProtocolSelect" Width="77" Margin="0,0,6,0" SelectionChanged="DisplayChanged" AutomationProperties.Name="协议筛选">
+            <ComboBoxItem Content="全部" IsSelected="True"/><ComboBoxItem Content="TCP"/><ComboBoxItem Content="UDP"/>
+          </ComboBox>
+          <TextBox x:Name="Filter" Width="340" HorizontalAlignment="Left" TextChanged="FilterChanged"
+                   ToolTip="按 IP、端口、进程名称、PID 或路径筛选" AutomationProperties.Name="搜索 IP、端口、进程"/>
+        </DockPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button x:Name="DetailsButton" Content="端点明细" Margin="0,0,5,0" Click="ToggleDetails"/>
+          <Button x:Name="HistoryButton" Content="历史" Margin="0,0,5,0" Click="ToggleHistory"/>
+          <Button Content="导出" Margin="0,0,5,0" Click="ExportClicked"/>
+          <Button Content="清空" Margin="0,0,5,0" Click="ClearClicked"/>
+          <Button x:Name="TraceButton" Content="启用 ETW" Click="ToggleTrace"/>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" x:Name="Groups">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="50*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="25*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="25*"/></Grid.ColumnDefinitions>
+        <net:GroupView x:Name="Hosts" Header="网络主机" ToggleFavorite="FavoriteClicked"/>
+        <net:GroupView x:Name="Services" Header="网络服务" Grid.Column="2" ToggleFavorite="FavoriteClicked"/>
+        <net:GroupView x:Name="Programs" Header="应用程序" Grid.Column="4" ToggleFavorite="FavoriteClicked"/>
+      </Grid>
+      <Border Grid.Row="1" x:Name="Details" Padding="8" Style="{StaticResource Panel}" Visibility="Collapsed">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="35"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Grid>
+            <TextBlock x:Name="DetailTitle" Style="{StaticResource SectionTitle}" Margin="6,0"/>
+            <TextBlock x:Name="DetailStatus" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource MutedBrush}"/>
+          </Grid>
+          <DataGrid x:Name="ConnectionsGrid" Grid.Row="1" AutoGenerateColumns="False" FontFamily="{StaticResource MonoFont}">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="协议" Binding="{Binding Protocol}" Width="53"/>
+              <DataGridTextColumn Header="本地端点" Binding="{Binding Local}" Width="1.1*"/>
+              <DataGridTextColumn Header="远程端点" Binding="{Binding Remote}" Width="1.1*"/>
+              <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="83"/>
+              <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="62"/>
+              <DataGridTextColumn Header="程序" Binding="{Binding Process}" Width=".9*"/>
+              <DataGridTextColumn Header="可执行文件" Binding="{Binding Path}" Width="1.7*"/>
+              <DataGridTextColumn Header="最近观测" Binding="{Binding Timestamp}" Width="84"/>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

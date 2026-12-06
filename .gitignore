@@ -1,0 +1,7 @@
+.sdk/
+.dotnet/
+.release10.json
+**/bin/
+**/obj/
+.vs/
+artifacts/

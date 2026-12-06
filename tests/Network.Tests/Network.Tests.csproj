@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/DelkTools/Modules/Network/NetworkReader.cs" Link="NetworkReader.cs" />
+    <Compile Include="../../src/DelkTools/Modules/Network/NetworkSampling.cs" Link="NetworkSampling.cs" />
+    <Compile Include="../../src/DelkTools/Modules/Network/IpLocationIndex.cs" Link="IpLocationIndex.cs" />
+    <Compile Include="../../src/DelkTools/Modules/Network/TrafficEvents.cs" Link="TrafficEvents.cs" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.2.8" />
+  </ItemGroup>
+</Project>
